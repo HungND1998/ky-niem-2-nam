@@ -15,6 +15,7 @@ let heartLeft = -3.2;
 let isNavigating = false;
 
 function spawnFloatingHeart() {
+    if (document.hidden || isNavigating) return;
     const symbols = ["💗", "💖", "✨", "💕", "🌸"];
     const el = document.createElement("div");
     el.className = "bg-floating-heart";
@@ -27,7 +28,7 @@ function spawnFloatingHeart() {
     setTimeout(() => el.remove(), duration * 1000);
 }
 
-setInterval(spawnFloatingHeart, 350);
+const floatingHeartInterval = setInterval(spawnFloatingHeart, 350);
 
 function triggerHeartBurst(x, y, particleCount = 24) {
     const symbols = ["💖", "💗", "💘", "✨", "💝"];
@@ -54,20 +55,24 @@ function triggerHeartBurst(x, y, particleCount = 24) {
 
 const progressLoad = setInterval(progressInterval, 100);
 
-button.addEventListener("click", (e) => {
+button.addEventListener("click", () => {
     if (isNavigating) return;
     isNavigating = true;
+    clearInterval(floatingHeartInterval);
     const rect = button.getBoundingClientRect();
     triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
     button.style.transform = "scale(0.8)";
     setTimeout(() => {
         button.style.transform = "scale(1)";
+        try {
+            sessionStorage.setItem("kyNiemIntroPassed", "1");
+        } catch (err) { }
         window.location.href = "./love/love.html";
     }, 350);
 });
 
 function showCompleteSequence() {
-    percent.textContent = "700 Ngày Yêu 💗";
+    percent.textContent = "3 Năm Quen Nhau 💗";
     percent.style.letterSpacing = "1px";
     textBox.style.transform = "scale(1.3)";
     heartItem3.style.animation = "1s heartScale forwards";
@@ -115,6 +120,6 @@ function progressInterval() {
     heartLeft += 0.968;
 
     progress.style.width = `${percentWidth}%`;
-    percent.innerText = `${count * 7} ngày`;
+    percent.innerText = `${Math.round(count * 10.96)} ngày`;
     heartBox.style.left = `${heartLeft}%`;
 }
