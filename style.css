@@ -350,3 +350,130 @@ body {
         width: 48px;
     }
 }
+
+/* ===== Man hinh khoa bang mat khau ===== */
+.lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: radial-gradient(circle at center, #ffe8f2 0%, rgb(255, 218, 232) 60%, #ffc2db 100%);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    font-family: 'Roboto', sans-serif;
+}
+
+.lock-screen.is-unlocked {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
+}
+
+body.is-locked .loading {
+    visibility: hidden;
+}
+
+.lock-card {
+    width: 100%;
+    max-width: 340px;
+    padding: 28px 24px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(244, 118, 121, 0.35);
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(244, 118, 121, 0.25);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.lock-card .lock-icon {
+    font-size: 40px;
+    animation: lockPulse 1.8s ease-in-out infinite;
+}
+
+.lock-card h1 {
+    font-size: 22px;
+    color: #d6456b;
+}
+
+.lock-card .lock-hint {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #8a4a5e;
+}
+
+.lock-card .lock-hint small {
+    opacity: 0.75;
+}
+
+.lock-card input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 20px;
+    letter-spacing: 4px;
+    text-align: center;
+    color: #d6456b;
+    background: #fff;
+    border: 2px solid #ffc2db;
+    border-radius: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lock-card input:focus {
+    border-color: rgb(244, 118, 121);
+    box-shadow: 0 0 0 4px rgba(244, 118, 121, 0.2);
+}
+
+.lock-card input:disabled {
+    opacity: 0.5;
+}
+
+.lock-card button {
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    background: rgb(244, 118, 121);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.lock-card button:hover {
+    filter: brightness(1.05);
+}
+
+.lock-card button:active {
+    transform: scale(0.96);
+}
+
+.lock-card .lock-msg {
+    min-height: 18px;
+    font-size: 13px;
+    color: #8a4a5e;
+}
+
+.lock-card .lock-msg.is-error {
+    color: #d92f4e;
+}
+
+.lock-card.shake {
+    animation: lockShake 0.4s;
+}
+
+@keyframes lockShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px); }
+    40%, 80% { transform: translateX(10px); }
+}
+
+@keyframes lockPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}

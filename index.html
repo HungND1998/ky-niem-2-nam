@@ -5,11 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="theme-color" content="#ffc2db">
+    <link rel="icon" href="./image/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./image/icons/icon-192.png">
     <script src="./app.js" defer></script>
+    <script src="./lock.js" defer></script>
     <title>Kỷ Niệm 3 Năm Quen Nhau 💖</title>
 </head>
 
 <body>
+    <div class="lock-screen" id="lockScreen">
+        <form class="lock-card" id="lockForm" autocomplete="off">
+            <div class="lock-icon">🔒</div>
+            <h1>Kỷ Niệm 3 Năm 💖</h1>
+            <p class="lock-hint">Nhập ngày mình quen nhau để mở khóa<br><small>(ngày tháng năm, ví dụ 01012020)</small></p>
+            <input id="lockInput" type="password" inputmode="numeric" maxlength="16" placeholder="••••••••"
+                aria-label="Mật khẩu" autocomplete="off">
+            <button type="submit">Mở khóa 💗</button>
+            <p class="lock-msg" id="lockMsg" role="status"></p>
+        </form>
+    </div>
     <div class="loading">
         <div class="boxHeartImg">
             <div class="heartItem item1">

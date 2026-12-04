@@ -10,11 +10,13 @@
             const isReload = (navEntries.length && navEntries[0].type === 'reload') ||
                 (performance.navigation && performance.navigation.type === 1);
             let passedIntro = false;
+            let unlocked = false;
             try {
+                unlocked = sessionStorage.getItem('kyNiemUnlocked') === '1';
                 passedIntro = sessionStorage.getItem('kyNiemIntroPassed') === '1';
                 if (passedIntro) sessionStorage.removeItem('kyNiemIntroPassed');
             } catch (err) { }
-            if (isReload || !passedIntro) {
+            if (isReload || !passedIntro || !unlocked) {
                 window.location.replace('../index.html');
             }
         })();
@@ -97,37 +99,37 @@
     <div class="nightStarsContainer" id="nightStarsContainer"></div>
 
     <div class="polaroidWing leftWing">
-        <div class="polaroidItem" data-img="../image/love1.jpg" data-title="11/12/2023 — Tựa Vai Nhau 💕"
+        <div class="polaroidItem" data-img="../image/love1.webp" data-title="11/12/2023 — Tựa Vai Nhau 💕"
             data-story="Khoảnh khắc ngồi cạnh nhau trong bộ đồ đôi trắng tinh khôi, vòng tay em ôm nhẹ bờ vai anh thật bình yên.">
-            <img src="../image/love1.jpg" alt="Kỷ niệm 1">
+            <img loading="lazy" decoding="async" src="../image/love1.webp" alt="Kỷ niệm 1">
             <div class="polaroidCaption">11/12/2023 💕</div>
         </div>
-        <div class="polaroidItem" data-img="../image/love2.jpg" data-title="Điểm Tựa Bình Yên 🌸"
+        <div class="polaroidItem" data-img="../image/love2.webp" data-title="Điểm Tựa Bình Yên 🌸"
             data-story="Bờ vai anh sẽ luôn là điểm tựa vững chắc nhất để em nghiêng đầu tựa vào suốt năm tháng về sau.">
-            <img src="../image/love2.jpg" alt="Kỷ niệm 2">
+            <img loading="lazy" decoding="async" src="../image/love2.webp" alt="Kỷ niệm 2">
             <div class="polaroidCaption">Tựa Vai Anh 🌸</div>
         </div>
-        <div class="polaroidItem" data-img="../image/love3.jpg" data-title="Áo Đôi Tinh Khôi 🤍"
+        <div class="polaroidItem" data-img="../image/love3.webp" data-title="Áo Đôi Tinh Khôi 🤍"
             data-story="Khoảnh khắc bàn tay em khẽ chạm má anh cùng nụ cười rạng rỡ nhất.">
-            <img src="../image/love3.jpg" alt="Kỷ niệm 3">
+            <img loading="lazy" decoding="async" src="../image/love3.webp" alt="Kỷ niệm 3">
             <div class="polaroidCaption">Nụ Cười Em 🤍</div>
         </div>
     </div>
 
     <div class="polaroidWing rightWing">
-        <div class="polaroidItem" data-img="../image/love4.jpg" data-title="Chinh Phục Cung Đường 🥾🌿"
+        <div class="polaroidItem" data-img="../image/love4.webp" data-title="Chinh Phục Cung Đường 🥾🌿"
             data-story="Cùng nhau băng rừng vượt dốc, mệt đến mấy chỉ cần quay lại thấy em giơ tay tạo dáng là tan biến hết!">
-            <img src="../image/love4.jpg" alt="Kỷ niệm 4">
+            <img loading="lazy" decoding="async" src="../image/love4.webp" alt="Kỷ niệm 4">
             <div class="polaroidCaption">Đi Cùng Nhau 🥾</div>
         </div>
-        <div class="polaroidItem" data-img="../image/love5.jpg" data-title="Đồng Hành Giữa Rừng Xanh 🌲👍"
+        <div class="polaroidItem" data-img="../image/love5.webp" data-title="Đồng Hành Giữa Rừng Xanh 🌲👍"
             data-story="Hai chiếc mũ đôi giữa núi rừng xanh mát, cùng giơ ngón cái quyết tâm chinh phục mọi hành trình phía trước.">
-            <img src="../image/love5.jpg" alt="Kỷ niệm 5">
+            <img loading="lazy" decoding="async" src="../image/love5.webp" alt="Kỷ niệm 5">
             <div class="polaroidCaption">Rừng Xanh 🌲</div>
         </div>
-        <div class="polaroidItem" data-img="../image/love6.jpg" data-title="Vòng Tay Đêm Khuya — 3 Năm (11/12/2026) 💖"
+        <div class="polaroidItem" data-img="../image/love6.webp" data-title="Vòng Tay Đêm Khuya — 3 Năm (11/12/2026) 💖"
             data-story="Khoảnh khắc bình yên và ấm áp nhất là được ôm em từ phía sau, nắm chặt đôi bàn tay nhỏ nhắn của em.">
-            <img src="../image/love6.jpg" alt="Kỷ niệm 6">
+            <img loading="lazy" decoding="async" src="../image/love6.webp" alt="Kỷ niệm 6">
             <div class="polaroidCaption">3 Năm Quen Nhau 💖</div>
         </div>
     </div>
@@ -172,7 +174,7 @@
                 <div class="wrapperLetter">
                     <div class="giftbox">
                         <div class="img">
-                            <img src="../image/giftbox.png" alt="">
+                            <img loading="lazy" decoding="async" src="../image/giftbox.png" alt="">
                         </div>
                     </div>
                     <div class="textLetter">
@@ -186,14 +188,14 @@
                         <div class="acceptMessage" id="acceptMessage">Happy 3rd Anniversary (11/12/2026)! Mãi bên nhau
                             em nhé! 💑💖✨</div>
                         <div class="heartAnimation">
-                            <img src="../image/heartAnimation.gif" alt="">
+                            <img loading="lazy" decoding="async" src="../image/heartAnimation.gif" alt="">
                         </div>
                     </div>
                     <div class="mewmew1">
-                        <img src="../image/mewmew.gif" alt="">
+                        <img loading="lazy" decoding="async" src="../image/mewmew.gif" alt="">
                     </div>
                     <div class="mewmew2">
-                        <img src="../image/mewmew.gif" alt="">
+                        <img loading="lazy" decoding="async" src="../image/mewmew.gif" alt="">
                     </div>
                 </div>
             </div>
@@ -287,7 +289,7 @@
                     <button type="button" class="lightboxNavBtn lightboxNavPrev" id="lightboxPrevBtn" title="Ảnh trước">
                         <i class="fa-solid fa-chevron-left"></i>
                     </button>
-                    <img src="../image/love1.jpg" alt="Kỷ niệm" id="lightboxImg">
+                    <img src="../image/love1.webp" alt="Kỷ niệm" id="lightboxImg">
                     <button type="button" class="lightboxNavBtn lightboxNavNext" id="lightboxNextBtn" title="Ảnh tiếp">
                         <i class="fa-solid fa-chevron-right"></i>
                     </button>
@@ -336,8 +338,8 @@
                     <div class="videoAudioHint" id="cinemaMusicBadge">🎵 Đang phát nhạc cuộn phim</div>
                 </div>
                 <div class="cinemaViewport">
-                    <img src="../image/love1.jpg" alt="" class="cinemaBackdropImg" id="cinemaBackdropImg" aria-hidden="true">
-                    <img src="../image/love1.jpg" alt="Kỷ niệm" id="cinemaMainImg">
+                    <img src="../image/love1.webp" alt="" class="cinemaBackdropImg" id="cinemaBackdropImg" aria-hidden="true">
+                    <img src="../image/love1.webp" alt="Kỷ niệm" id="cinemaMainImg">
                 </div>
                 <div class="cinemaSubtitleBox">
                     <div class="cinemaSubTitle" id="cinemaSubTitle">11/12/2023 — Tựa Vai Nhau Bình Yên 💕</div>

@@ -53,7 +53,14 @@ function triggerHeartBurst(x, y, particleCount = 24) {
     }
 }
 
-const progressLoad = setInterval(progressInterval, 100);
+let progressLoad = null;
+
+// Được gọi sau khi mở khóa bằng mật khẩu (xem lock.js)
+window.startIntro = function () {
+    if (progressLoad) return;
+    progressLoad = setInterval(progressInterval, 100);
+};
+window.triggerHeartBurst = triggerHeartBurst;
 
 button.addEventListener("click", () => {
     if (isNavigating) return;
@@ -122,4 +129,12 @@ function progressInterval() {
     progress.style.width = `${percentWidth}%`;
     percent.innerText = `${Math.round(count * 10.96)} ngày`;
     heartBox.style.left = `${heartLeft}%`;
+}
+
+
+// PWA: dang ky service worker (chi chay tren http/https, vd GitHub Pages hoac localhost)
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => { });
+    });
 }
