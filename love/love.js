@@ -506,15 +506,53 @@
         });
     });
 
-    function submitReply() {
-        const msg = replyInput.value.trim();
-        if (!msg) return;
+    let replySending = false;
+    let lastReplyAt = 0;
+
+    // Gui loi nhan ve Telegram (cau hinh trong telegram-config.js). Tra ve: 'off' | 'ok' | 'fail'
+    async function sendReplyToTelegram(msg) {
+        const cfg = window.TELEGRAM_CONFIG || {};
+        if (!cfg.botToken || !cfg.chatId) return 'off';
+        try {
+            const res = await fetch(`https://api.telegram.org/bot${cfg.botToken}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: cfg.chatId, text: `💌 Lời nhắn kỷ niệm 2 năm:\n\n${msg}` })
+            });
+            return res.ok ? 'ok' : 'fail';
+        } catch (err) {
+            return 'fail';
+        }
+    }
+
+    async function submitReply() {
+        const msg = replyInput.value.trim().slice(0, 500);
+        if (!msg || replySending) return;
+        if (Date.now() - lastReplyAt < 5000) {
+            savedReplyBox.textContent = 'Từ từ thôi, đợi vài giây rồi gửi tiếp nhé 💗';
+            savedReplyBox.style.display = 'block';
+            return;
+        }
+        replySending = true;
+        btnSendReply.disabled = true;
         playSweetChord();
         savedReplyBox.textContent = `💌 Lời nhắn của em: "${msg}"`;
         savedReplyBox.style.display = 'block';
-        replyInput.value = '';
         const rect = btnSendReply.getBoundingClientRect();
         launchFireworks(rect.left, rect.top, 28);
+
+        const status = await sendReplyToTelegram(msg);
+        if (status === 'ok') {
+            lastReplyAt = Date.now();
+            replyInput.value = '';
+            savedReplyBox.textContent = `💌 Lời nhắn của em: "${msg}" — đã gửi đến anh rồi nhé 💖`;
+        } else if (status === 'off') {
+            replyInput.value = '';
+        } else {
+            savedReplyBox.textContent = `💌 Lời nhắn của em: "${msg}" — chưa gửi được (kiểm tra mạng rồi thử lại nhé) 🥺`;
+        }
+        replySending = false;
+        btnSendReply.disabled = false;
     }
 
     btnSendReply.addEventListener('click', submitReply);
