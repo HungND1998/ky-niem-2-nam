@@ -79,7 +79,7 @@ button.addEventListener("click", () => {
 });
 
 function showCompleteSequence() {
-    percent.textContent = "3 Năm Quen Nhau 💗";
+    percent.textContent = "2 Năm Quen Nhau 💗";
     percent.style.letterSpacing = "1px";
     textBox.style.transform = "scale(1.3)";
     heartItem3.style.animation = "1s heartScale forwards";
@@ -127,7 +127,7 @@ function progressInterval() {
     heartLeft += 0.968;
 
     progress.style.width = `${percentWidth}%`;
-    percent.innerText = `${Math.round(count * 10.96)} ngày`;
+    percent.innerText = `${Math.round(count * 7.3)} ngày`;
     heartBox.style.left = `${heartLeft}%`;
 }
 

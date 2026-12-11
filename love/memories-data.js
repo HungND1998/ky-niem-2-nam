@@ -1,4 +1,4 @@
-// Dữ liệu 36 bức ảnh & 11 video kỷ niệm 3 năm quen nhau (11/12/2023 – 11/12/2026)
+// Dữ liệu 36 bức ảnh & 11 video kỷ niệm 2 năm quen nhau (11/12/2024 – 11/12/2026)
 window.MEMORY_CHAPTERS = [
     { id: 'all', label: '✨ Tất cả', icon: '✨' },
     { id: 'studio', label: '🤍 Studio Áo Đôi', icon: '🤍' },
@@ -14,7 +14,7 @@ window.COUPLE_MEMORIES = [
         id: 1,
         img: '../image/love1.webp',
         chapter: 'studio',
-        title: '11/12/2023 — Tựa Vai Nhau Bình Yên 💕',
+        title: '11/12/2024 — Tựa Vai Nhau Bình Yên 💕',
         story: 'Khoảnh khắc ngồi cạnh nhau trong bộ đồ đôi trắng tinh khôi, vòng tay em ôm nhẹ bờ vai anh thật bình yên.',
         focusX: 0.5,
         focusY: 0.26
@@ -419,7 +419,7 @@ window.COUPLE_VIDEOS = [
         id: 11,
         src: '../image/video11.mp4',
         poster: '../image/love10.webp',
-        title: 'Thước Phim Kỷ Niệm #11 — 3 Năm Mãi Bên Nhau 💍💖',
-        caption: 'Cảm ơn em đã cùng anh viết nên 3 năm thanh xuân rực rỡ — và còn thật nhiều năm nữa phía trước!'
+        title: 'Thước Phim Kỷ Niệm #11 — 2 Năm Mãi Bên Nhau 💍💖',
+        caption: 'Cảm ơn em đã cùng anh viết nên 2 năm thanh xuân rực rỡ — và còn thật nhiều năm nữa phía trước!'
     }
 ];

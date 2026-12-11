@@ -261,7 +261,7 @@
     });
 
     // =========================================================
-    // 4. Bức thư kỷ niệm 3 năm & Nút chạy trốn hài hước
+    // 4. Bức thư kỷ niệm 2 năm & Nút chạy trốn hài hước
     // =========================================================
     const wrapperLetterForm = document.querySelector('.wrapperLetterForm');
     const textLetter = document.querySelector('.textLetter h2');
@@ -271,14 +271,14 @@
     const btnAccept = document.getElementById('btnAccept');
     const btnRunaway = document.getElementById('btnRunaway');
 
-    const textLetterH2 = 'Kỷ niệm 3 năm quen nhau!';
-    const textLetterP = '3 năm bên nhau (11/12/2023 – 11/12/2026) — 1.096 ngày, 26.304 giờ, hơn 1,5 triệu phút giây tràn ngập tiếng cười và hạnh phúc. Cảm ơn em đã đến và làm thế giới của anh rực rỡ hơn mỗi ngày. Mong hành trình của chúng mình sẽ còn nối dài đến 5 năm, 10 năm và cả cuộc đời sau này. Yêu và thương em rất nhiều!';
+    const textLetterH2 = 'Kỷ niệm 2 năm quen nhau!';
+    const textLetterP = '2 năm bên nhau (11/12/2024 – 11/12/2026) — 730 ngày, 17.520 giờ, hơn 1 triệu phút giây tràn ngập tiếng cười và hạnh phúc. Cảm ơn em đã đến và làm thế giới của anh rực rỡ hơn mỗi ngày. Mong hành trình của chúng mình sẽ còn nối dài đến 5 năm, 10 năm và cả cuộc đời sau này. Yêu và thương em rất nhiều!';
     const runawayTexts = [
         'Quà chính là anh đây rồi! 🎁',
         'Không bấm nút này được đâu 🙈',
         'Đi tiếp tới 5 năm, 10 năm cơ! 👉',
         'Thương anh thì bấm nút hồng đi 🥺',
-        '3 năm rồi không trốn được đâu 😝',
+        '2 năm rồi không trốn được đâu 😝',
         'Chỉ được chọn đi tiếp cùng anh thôi! 💖'
     ];
 
@@ -430,10 +430,10 @@
     btnRunaway.addEventListener('click', dodgeRunawayButton);
 
     // =========================================================
-    // 5. Chứng Nhận 3 Năm, Bộ đếm thời gian & Hiệu ứng 3D Tilt
+    // 5. Chứng Nhận 2 Năm, Bộ đếm thời gian & Hiệu ứng 3D Tilt
     // =========================================================
     const endingOverlay = document.getElementById('endingOverlay');
-    const LOVE_START_DATE = new Date(2023, 11, 11, 0, 0, 0);
+    const LOVE_START_DATE = new Date(2024, 11, 11, 0, 0, 0);
     let loveTimerInterval = null;
 
     function startLoveTimer() {
@@ -611,7 +611,7 @@
 
     function getChapterLabel(chapterId) {
         const found = memoryChapters.find((c) => c.id === chapterId);
-        return found ? found.label : '💖 Kỷ Niệm 3 Năm';
+        return found ? found.label : '💖 Kỷ Niệm 2 Năm';
     }
 
     function getFocusPosition(item) {
@@ -838,7 +838,7 @@
         '🌟 Điều ước #5: Mong tương lai sau này, trong mọi bức ảnh quan trọng nhất đều có sự hiện diện của đôi ta. 📸💍',
         '🌟 Điều ước #6: Mong em của anh mỗi ngày đều mỉm cười thật tươi và hạnh phúc!',
         '🌟 Điều ước #7: Hứa sẽ luôn lắng nghe, nhường nhịn và nắm chặt tay em qua mọi buồn vui!',
-        '🌟 Điều ước #8: Từ 3 năm tiến tới 10 năm, 30 năm và cả cuộc đời vẫn vẹn nguyên như thuở ban đầu!',
+        '🌟 Điều ước #8: Từ 2 năm tiến tới 10 năm, 30 năm và cả cuộc đời vẫn vẹn nguyên như thuở ban đầu!',
         '🌟 Điều ước #9: Mọi dự định và ước mơ của hai đứa mình đều sẽ sớm trở thành hiện thực!',
         '🌟 Điều ước #10: Dù nắng hay mưa, anh vẫn luôn là chỗ dựa bình yên nhất của em 💖',
         '🌟 Điều ước #11: Sẽ cùng em đi ăn thật nhiều món ngon và chụp thật nhiều bức ảnh kỷ niệm!'
@@ -1052,7 +1052,7 @@
     });
 
     // =========================================================
-    // 11. Photobooth Hàn Quốc 3 Năm (Canvas Generator & Tải HD)
+    // 11. Photobooth Hàn Quốc 2 Năm (Canvas Generator & Tải HD)
     // =========================================================
     const photoboothModal = document.getElementById('photoboothModal');
     const pbCanvas = document.getElementById('photoboothCanvas');
@@ -1180,7 +1180,7 @@
         pbCtx.fillStyle = theme.badgeText;
         pbCtx.font = 'bold 18px Roboto, sans-serif';
         pbCtx.textAlign = 'center';
-        pbCtx.fillText('✨ HAPPY 3 YEARS OF LOVE ✨', W / 2, 67, 280);
+        pbCtx.fillText('✨ HAPPY 2 YEARS OF LOVE ✨', W / 2, 67, 280);
 
         pbCtx.fillStyle = theme.titleColor;
         pbCtx.font = 'bold 46px "Dancing Script", cursive, sans-serif';
@@ -1211,11 +1211,11 @@
             const footerY = startY + cellH * 2 + gap + 66;
             pbCtx.fillStyle = theme.titleColor;
             pbCtx.font = 'bold 38px "Dancing Script", cursive, sans-serif';
-            pbCtx.fillText('Kỷ Niệm 3 Năm Quen Nhau (11/12/2026)', W / 2, footerY, W - 80);
+            pbCtx.fillText('Kỷ Niệm 2 Năm Quen Nhau (11/12/2026)', W / 2, footerY, W - 80);
 
             pbCtx.fillStyle = theme.subColor;
             pbCtx.font = '500 22px Roboto, sans-serif';
-            pbCtx.fillText('11/12/2023 – 11/12/2026 • 1.096 Ngày Bên Nhau 💍💖', W / 2, footerY + 42, W - 80);
+            pbCtx.fillText('11/12/2024 – 11/12/2026 • 730 Ngày Bên Nhau 💍💖', W / 2, footerY + 42, W - 80);
         } else {
             const padX = 48;
             const gap = 20;
@@ -1239,7 +1239,7 @@
             const footerY = startY + cellH * 4 + gap * 3 + 50;
             pbCtx.fillStyle = theme.titleColor;
             pbCtx.font = 'bold 34px "Dancing Script", cursive, sans-serif';
-            pbCtx.fillText('11.12.2026 — 3 Years 💖', W / 2, footerY, W - 72);
+            pbCtx.fillText('11.12.2026 — 2 Years 💖', W / 2, footerY, W - 72);
 
             pbCtx.fillStyle = theme.subColor;
             pbCtx.font = '500 18px Roboto, sans-serif';
@@ -1296,7 +1296,7 @@
         launchFireworks(e.clientX, e.clientY, 30);
         try {
             const link = document.createElement('a');
-            link.download = `Photobooth-3-Nam-Anh-va-Em-${pbCurrentLayout}.png`;
+            link.download = `Photobooth-2-Nam-Anh-va-Em-${pbCurrentLayout}.png`;
             link.href = pbCanvas.toDataURL('image/png');
             link.click();
         } catch (err) {
@@ -1416,7 +1416,7 @@
                     const core = document.createElement('div');
                     core.className = 'mosaicCenterTile';
                     core.title = 'Bấm để bắn pháo hoa & xáo trộn trái tim!';
-                    core.innerHTML = '<span>💖</span>3 Năm';
+                    core.innerHTML = '<span>💖</span>2 Năm';
                     core.addEventListener('click', (e) => {
                         e.stopPropagation();
                         playSweetChord();
@@ -1424,7 +1424,7 @@
                         mosaicOrder = [...mosaicOrder].sort(() => Math.random() - 0.5);
                         renderHeartMosaic();
                         mosaicPreviewTitle.textContent = '💖 Trái tim 36 mảnh ghép kỷ niệm của Anh & Em!';
-                        mosaicPreviewHint.textContent = '11/12/2023 – 11/12/2026 • Đã xáo trộn vị trí 36 bức ảnh!';
+                        mosaicPreviewHint.textContent = '11/12/2024 – 11/12/2026 • Đã xáo trộn vị trí 36 bức ảnh!';
                     });
                     frag.appendChild(core);
                 } else {

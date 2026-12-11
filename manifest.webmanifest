@@ -1,7 +1,7 @@
 {
-    "name": "Kỷ Niệm 3 Năm Quen Nhau",
-    "short_name": "3 Năm Yêu",
-    "description": "Trang kỷ niệm 3 năm quen nhau (11/12/2023 – 11/12/2026)",
+    "name": "Kỷ Niệm 2 Năm Quen Nhau",
+    "short_name": "2 Năm Yêu",
+    "description": "Trang kỷ niệm 2 năm quen nhau (11/12/2024 – 11/12/2026)",
     "start_url": "./index.html",
     "scope": "./",
     "display": "standalone",

@@ -4,7 +4,7 @@
 //   node -e "console.log(require('crypto').createHash('sha256').update('kyniem3nam|MATKHAU').digest('hex'))"
 // rồi thay vào PASSWORD_HASH bên dưới (mật khẩu chỉ gồm chữ số; dấu / . - và khoảng trắng sẽ bị bỏ qua).
 (function () {
-    const PASSWORD_HASH = "daa784dbe0b81c01cc7531a15e7af74d929fe4947b9d5fedf87781b08438c6be";
+    const PASSWORD_HASH = "274d2ff33655d977fbd6030b444c4430028d91621e7331a9adc903ac2de53c20";
     const SALT = "kyniem3nam|";
     const UNLOCK_KEY = "kyNiemUnlocked";
     const MAX_TRIES = 5;
