@@ -526,7 +526,7 @@
     }
 
     async function submitReply() {
-        const msg = replyInput.value.trim().slice(0, 500);
+        const msg = replyInput.value.trim().slice(0, 3500);
         if (!msg || replySending) return;
         if (Date.now() - lastReplyAt < 5000) {
             savedReplyBox.textContent = 'Từ từ thôi, đợi vài giây rồi gửi tiếp nhé 💗';
@@ -557,7 +557,7 @@
 
     btnSendReply.addEventListener('click', submitReply);
     replyInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') submitReply();
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) submitReply();
     });
 
     function attach3DTilt(cardEl) {

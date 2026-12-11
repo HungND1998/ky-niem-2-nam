@@ -3,7 +3,7 @@
 // - Ảnh/icon: ưu tiên bản đã lưu.
 // - Video/nhạc: KHÔNG can thiệp (trình duyệt tự stream/cache), nên cần mạng để xem video.
 // Khi sửa nội dung, tăng CACHE_VERSION để làm mới bộ nhớ.
-const CACHE_VERSION = 'kyniem-v3';
+const CACHE_VERSION = 'kyniem-v4';
 
 const SHELL = [
     './',
